@@ -54,9 +54,8 @@ export async function getLanguages(
         let { default: data } = await import("../../data/languages.json");
 
         if (params.language) {
-            data.filter((lang) =>
-                new RegExp(`.*${lang.language}.*`, "i").test(lang.language),
-            );
+            const exp = new RegExp(`.*${params.language}.*`, "i");
+            data.filter((lang) => exp.test(lang.language));
         }
 
         if (params.sort === "language") {

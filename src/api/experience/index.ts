@@ -63,15 +63,13 @@ export async function getExperiences(
         let { default: data } = await import("../../data/experiences.json");
 
         if (params.companyName) {
-            data = data.filter((exp) =>
-                new RegExp(`.*${params.companyName}.*`, 'i').test(exp.companyName),
-            );
+            const expression = new RegExp(`.*${params.companyName}.*`, "i");
+            data = data.filter((exp) => expression.test(exp.companyName));
         }
 
         if (params.designation) {
-            data = data.filter((exp) =>
-                new RegExp(`.*${params.designation}.*`, 'i').test(exp.designation),
-            );
+            const expression = new RegExp(`.*${params.designation}.*`, "i");
+            data = data.filter((exp) => expression.test(exp.designation));
         }
 
         if (params.sort) {

@@ -62,9 +62,8 @@ export async function getEducations(
 
         if (params.title) {
             // Filter the data. sort and others
-            data = data.filter((education) =>
-                new RegExp(`.*${params.title}.*`, "i").test(education.title),
-            );
+            const exp = new RegExp(`.*${params.title}.*`, "i");
+            data = data.filter((education) => exp.test(education.title));
         }
 
         if (params.sort) {

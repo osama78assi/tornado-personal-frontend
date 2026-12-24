@@ -157,9 +157,8 @@ export async function getProjects(
         }
 
         if (params.title) {
-            data = data.filter((project) => {
-                new RegExp(`.*${params.title}.*`, "i").test(project.title);
-            });
+            const exp = new RegExp(`.*${params.title}.*`, "i");
+            data = data.filter((project) => exp.test(project.title));
         }
 
         if (params.sort === "completionDate" && params.dir === "desc") {
@@ -248,9 +247,8 @@ export async function getProjectCategories(
             await import("../../data/projectCategories.json");
 
         if (params.title) {
-            data = data.filter((cat) =>
-                new RegExp(`.*${params.title}.*`, "i").test(cat.title),
-            );
+            const exp = new RegExp(`.*${params.title}.*`, "i");
+            data = data.filter((cat) => exp.test(cat.title));
         }
 
         return {

@@ -106,9 +106,8 @@ export async function getSkillCategories(
         let { default: data } = await import("../../data/skillCategories.json");
 
         if (params.title) {
-            data = data.filter((cat) =>
-                new RegExp(`.*${params.title}.*`, "i").test(cat.title),
-            );
+            const exp = new RegExp(`.*${params.title}.*`, "i");
+            data = data.filter((cat) => exp.test(cat.title));
         }
 
         if (params.id) {
@@ -162,9 +161,8 @@ export async function getSkills(
         }
 
         if (params.title) {
-            data = data.filter((skill) => {
-                new RegExp(`.*${params.title}.*`, "i").test(skill.title);
-            });
+            const exp = new RegExp(`.*${params.title}.*`, "i");
+            data = data.filter((skill) => exp.test(skill.title));
         }
 
         if (params.sort === "title" && params.dir === "desc") {
