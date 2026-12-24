@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/*
+ * Light mode color palette
+ * Primary: #19477F
+ * Primary hover: #22558F
+ * Primary stronger hover: #28619B
+ * Light: #EAF1F9
+ * Light hover: #eef4fa
+ * Highlight / accent: #C9DDF2
+ */
+html {
+    --color-primary: #19477f;
+    --color-primary-lighter: #22558f;
+    --color-primary-lighteset: #28619b;
+
+    --color-secondary: #3988c6;
+    --color-secondary-lighter: #88c5f1;
+
+    --color-light: #eaf1f9;
+    --color-light-highlight: #e2edfa;
+    --color-highlight: #c9ddf2;
+
+    --color-light-secondary: #f5f5f5;
+    --color-light-thirdary: #fafafa;
+
+    /* Those are not used. But the may come in handy */
+    --color-ice-cyan: #008fa8;
+    --color-sky-blue: #247db8;
+    --color-periwinkle: #4c61c4;
+    --color-soft-violet: #7053c5;
+    --color-lavender-pink: #944bb3;
+    --color-muted-teal: #168f80;
+
+    --color-red-variation-1: #d32727;
+}
+
+html.dark {
+    /* Primary: blue accent */
+    --color-primary: #60a5fa;
+    --color-primary-lighter: #7cb8ff;
+    --color-primary-lighteset: #93c5fd;
+
+    /* Secondary: neutral text / supporting elements */
+    --color-secondary: #94a3b8;
+    --color-secondary-lighter: #cbd5e1;
+
+    /* Backgrounds */
+    --color-light: #111827;
+    --color-light-highlight: #182231;
+    --color-highlight: #273548;
+
+    /* Surfaces */
+    --color-light-secondary: #1f2937;
+    --color-light-thirdary: #263244;
+}
+body {
+    overflow-x: hidden !important;
+    @apply bg-light;
+}
+
+body,
+body *:not(pre) {
+    font-family: "Roboto", Arial, sans-serif;
+}
+
+/* Keyboard focus */
+*:focus-visible:not(input):not(textarea) {
+    outline: 2px solid var(--color-primary) !important;
+    outline-offset: 3px !important;
+}
+
+/* Mouse focus */
+*:focus:not(:focus-visible:not(input):not(textarea)):not(input):not(textarea) {
+    outline: none !important;
+}
+
+textarea:focus-visible,
+textarea:focus {
+    border: 2px solid var(--color-primary) !important;
+}
+
+/* Videos cover their frame before playback, but fullscreen must never crop them */
+video:fullscreen {
+    object-fit: contain;
+}
+
+@theme {
+    --color-primary: var(--color-primary);
+    --color-primary-lighter: var(--color-primary-lighter);
+    --color-primary-lighteset: var(--color-primary-lighteset);
+
+    --color-secondary: var(--color-secondary);
+    --color-secondary-lighter: var(--color-secondary-lighter);
+
+    --color-light: var(--color-light);
+    --color-light-highlight: var(--color-light-highlight);
+    --color-highlight: var(--color-highlight);
+
+    --color-light-secondary: var(--color-light-secondary);
+    --color-light-thirdary: var(--color-light-thirdary);
+
+    --animate-pulse-soft: pulse-soft 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @keyframes pulse-soft {
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.7;
+        }
+    }
+}
+
+/* Cursor animation */
+@keyframes cursorAnimation {
+    25% {
+        z-index: -1;
+    }
+
+    50% {
+        z-index: -1;
+    }
+
+    75% {
+        z-index: -1;
+    }
+
+    100% {
+        z-index: 1;
+    }
+}
+
+.cursor-animation {
+    animation-name: cursorAnimation;
+    animation-iteration-count: infinite;
+    animation-duration: 0.8s;
+}
+
+/* For typing effect */
+
+.terminal-font {
+    font-family: "JetBrains Mono", monospace !important;
+}
