@@ -41,7 +41,7 @@ function ProjectCard({ project, onDelete, onUpdate }: ProjectCardProps) {
                         <img
                             src={project.coverPicUrl}
                             alt={project.title}
-                            className={`w-full h-full object-fill transition-opacity duration-300 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
+                            className={`w-full h-full object-cover transition-opacity duration-300 ${imgLoaded ? "opacity-100" : "opacity-0"}`}
                             onLoad={function () {
                                 setImgLoaded(true);
                             }}
