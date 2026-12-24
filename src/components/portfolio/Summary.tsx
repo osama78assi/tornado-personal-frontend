@@ -99,26 +99,28 @@ function Summary() {
 
             {aboutMe ? (
                 <div>
-                    <TypingEffect
-                        content={aboutMe.designations}
-                        render={(prefix) => {
-                            return (
-                                <span className="terminal-font">
-                                    <span className="terminal-font font-bold! tracking-tight">
-                                        osama@dev
-                                        <span className="ms-[0.4rem] terminal-font">
-                                            #
-                                        </span>
-                                    </span>{" "}
-                                    {prefix}
-                                </span>
-                            );
-                        }}
-                        // typeOnVisible={false}
-                        prefix="I'm Osama Assi, "
-                        className="text-xl!"
-                        typingSpeed={100}
-                    />
+                    <div className="h-28 sm:h-16 md:h-14">
+                        <TypingEffect
+                            content={aboutMe.designations}
+                            render={(prefix) => {
+                                return (
+                                    <span className="terminal-font">
+                                        <span className="terminal-font font-bold! tracking-tight">
+                                            osama@dev
+                                            <span className="ms-[0.4rem] terminal-font">
+                                                #
+                                            </span>
+                                        </span>{" "}
+                                        {prefix}
+                                    </span>
+                                );
+                            }}
+                            // typeOnVisible={false}
+                            prefix="I'm Osama Assi, "
+                            className="text-xl!"
+                            typingSpeed={100}
+                        />
+                    </div>
 
                     <div className="text-primary/80 leading-relaxed mt-4">
                         <Markdown components={markdownComponents}>
